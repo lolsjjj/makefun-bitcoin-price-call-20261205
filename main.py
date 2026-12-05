@@ -24,6 +24,10 @@ def main():
     path = os.path.join(out_dir, "entry.txt")
     with open(path, "w", encoding="utf-8") as f:
         f.write(ENTRY)
+    os.chmod(path, 0o644)
+    with open(path, encoding="utf-8") as f:
+        if f.read() != ENTRY:
+            raise SystemExit("written entry.txt does not match the forecast text")
     print("wrote %d chars to %s" % (len(ENTRY), path))
 
 
